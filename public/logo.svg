@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo circular con gradiente -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ea580c;stop-opacity:1" />
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="256" cy="256" r="200"/>
+    </clipPath>
+  </defs>
+  
+  <!-- Círculo de fondo -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGradient)" stroke="#ffffff" stroke-width="16"/>
+  
+  <!-- Marco interior -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.5"/>
+  
+  <!-- Área para la imagen del logo -->
+  <circle cx="256" cy="256" r="200" fill="#ffffff"/>
+  
+  <!-- Aquí iría la imagen just.png pero SVG no puede cargar archivos externos directamente -->
+  <!-- En su lugar, creamos un diseño representativo -->
+  <g clip-path="url(#circleClip)">
+    <!-- Simulación de la imagen con texto estilizado "JUSTITO" -->
+    <rect x="56" y="56" width="400" height="400" fill="#fef3c7"/>
+    
+    <!-- Texto principal -->
+    <text x="256" y="220" font-family="serif" font-size="48" font-weight="bold" text-anchor="middle" fill="#ea580c">JUSTITO</text>
+    
+    <!-- Subtítulo -->
+    <text x="256" y="280" font-family="serif" font-size="20" text-anchor="middle" fill="#f97316">Deliciosas Recetas</text>
+    
+    <!-- Elementos decorativos -->
+    <circle cx="180" cy="320" r="8" fill="#f97316" opacity="0.6"/>
+    <circle cx="332" cy="320" r="8" fill="#f97316" opacity="0.6"/>
+    <circle cx="256" cy="340" r="6" fill="#ea580c" opacity="0.4"/>
+  </g>
+</svg> 

@@ -1,0 +1,45 @@
+// REGLAS FIREBASE PARA SISTEMA DE LIKES GLOBAL
+// Copia estas reglas en tu Firebase Console → Firestore → Reglas
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reglas para Sugerencias (existentes)
+    match /Sugerencias/{suggestionId} {
+      allow read: if true;
+      allow create, update: if true;
+    }
+    
+    // Reglas para Users (existentes)
+    match /Users/{userId} {
+      allow read, write: if true;
+    }
+    
+    // NUEVAS: Likes individuales de usuarios
+    match /UserDishLikes/{likeId} {
+      allow read: if true; // Todos pueden leer
+      allow create: if request.auth != null && 
+                       request.resource.data.userId == request.auth.uid &&
+                       request.resource.data.dishId is string &&
+                       request.resource.data.timestamp is number;
+      allow delete: if request.auth != null && 
+                       resource.data.userId == request.auth.uid;
+      allow update: if false; // No actualizaciones
+    }
+    
+    // NUEVAS: Estadísticas globales de platos
+    match /DishStats/{dishId} {
+      allow read: if true; // Todos pueden leer estadísticas
+      allow create, update: if request.auth != null &&
+                               request.resource.data.dishId is string &&
+                               request.resource.data.totalLikes is number &&
+                               request.resource.data.lastUpdated is number;
+      allow delete: if false; // No eliminar estadísticas
+    }
+    
+    // Reglas legacy (por si acaso)
+    match /DishLikes/{likeId} {
+      allow read, write: if true;
+    }
+  }
+}
